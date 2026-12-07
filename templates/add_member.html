@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Gym Member</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>GYM MANAGEMENT</h1>
+    <p>Register New Member</p>
+</header>
+
+<div class="container">
+
+    <h2>Add Member</h2>
+
+    <form action="/add_member" method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Age</label>
+        <input type="number" name="age" min="16" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Phone</label>
+        <input type="text" name="phone" required>
+
+        <label>Membership Plan</label>
+        <select name="plan_id" required>
+            {% for plan in plans %}
+            <option value="{{ plan.plan_id }}">
+                {{ plan.plan_name }} - {{ plan.duration_months }} months
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Trainer</label>
+        <select name="trainer_id">
+            <option value="">No Trainer</option>
+            {% for trainer in trainers %}
+            <option value="{{ trainer.trainer_id }}">
+                {{ trainer.trainer_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Register Member</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

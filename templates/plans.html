@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Membership Plans</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>GYM MANAGEMENT</h1>
+    <p>Membership Plans</p>
+</header>
+
+<div class="container">
+    <h2>Available Plans</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Plan Name</th>
+            <th>Duration</th>
+            <th>Price</th>
+        </tr>
+
+        {% for plan in plans %}
+        <tr>
+            <td>{{ plan.plan_id }}</td>
+            <td>{{ plan.plan_name }}</td>
+            <td>{{ plan.duration_months }} months</td>
+            <td>₹{{ plan.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

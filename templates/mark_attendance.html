@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>GYM MANAGEMENT</h1>
+    <p>Member Attendance</p>
+</header>
+
+<div class="container">
+
+    <h2>Mark Attendance</h2>
+
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Select Member</label>
+
+        <select name="member_id" required>
+            {% for member in members %}
+            <option value="{{ member.member_id }}">
+                {{ member.member_id }} - {{ member.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Attendance Status</label>
+
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Mark Attendance</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

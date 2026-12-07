@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gym Trainers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>GYM MANAGEMENT</h1>
+    <p>Our Trainers</p>
+</header>
+
+<div class="container">
+    <h2>Trainer Details</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for trainer in trainers %}
+        <tr>
+            <td>{{ trainer.trainer_id }}</td>
+            <td>{{ trainer.trainer_name }}</td>
+            <td>{{ trainer.specialization }}</td>
+            <td>{{ trainer.phone or 'Not provided' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

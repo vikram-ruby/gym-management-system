@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYMCORE | Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>GYM<span>CORE</span></h1>
+            <p>FITNESS MANAGEMENT</p>
+        </div>
+
+        <nav>
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="/" class="nav-link active">▦ Dashboard</a>
+            <a href="/add_member" class="nav-link">＋ Add Member</a>
+            <a href="/search_member" class="nav-link">⌕ Search Member</a>
+            <a href="/mark_attendance" class="nav-link">◷ Attendance</a>
+
+            <p class="nav-heading">MANAGEMENT</p>
+
+            <a href="/trainers" class="nav-link">♙ Trainers</a>
+            <a href="/plans" class="nav-link">▤ Membership Plans</a>
+            <a href="/delete_member" class="nav-link">✕ Delete Member</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>GYMCORE ADMIN</p>
+            <small>Management System v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <p class="welcome">ADMINISTRATION / OVERVIEW</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="admin-badge">
+                <span class="online-dot"></span>
+                Administrator
+            </div>
+        </div>
+
+        <section class="welcome-banner">
+            <div>
+                <p>GYM MANAGEMENT SYSTEM</p>
+                <h2>Welcome to GYMCORE</h2>
+                <p>Manage your members, trainers and fitness operations.</p>
+            </div>
+            <a href="/add_member" class="primary-link">＋ Register Member</a>
+        </section>
+
+        <h3 class="section-title">System Overview</h3>
+
+        <div class="stats">
+
+            <div class="dashboard-card">
+                <div class="card-top">
+                    <span>Total Members</span>
+                    <span class="card-icon">♙</span>
+                </div>
+                <h1>{{ total_members }}</h1>
+                <p>Registered members</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-top">
+                    <span>Total Trainers</span>
+                    <span class="card-icon">♧</span>
+                </div>
+                <h1>{{ total_trainers }}</h1>
+                <p>Available trainers</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-top">
+                    <span>Membership Plans</span>
+                    <span class="card-icon">▤</span>
+                </div>
+                <h1>{{ total_plans }}</h1>
+                <p>Available packages</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-top">
+                    <span>Today's Attendance</span>
+                    <span class="card-icon">◷</span>
+                </div>
+                <h1>{{ today_attendance }}</h1>
+                <p>Present today</p>
+            </div>
+
+        </div>
+
+        <div class="table-heading">
+            <div>
+                <h3>Member Directory</h3>
+                <p>Recently registered gym members</p>
+            </div>
+
+            <a href="/search_member" class="secondary-link">Search Members →</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Member Name</th>
+                        <th>Phone</th>
+                        <th>Membership Plan</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for member in members %}
+                    <tr>
+                        <td>#{{ member.member_id }}</td>
+                        <td>{{ member.name }}</td>
+                        <td>{{ member.phone }}</td>
+                        <td>
+                            <span class="plan-badge">{{ member.plan_name }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            GYMCORE MANAGEMENT SYSTEM · POWERED BY FLASK & SQLITE
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
