@@ -15,6 +15,24 @@ def get_connection():
     return conn
 
 
+def initialize_database():
+    conn = get_connection()
+
+    table_exists = conn.execute(
+        "SELECT name FROM sqlite_master "
+        "WHERE type='table' AND name='Member'"
+    ).fetchone()
+
+    if not table_exists:
+        schema_path = Path(__file__).parent / "schema.sql"
+        conn.executescript(schema_path.read_text())
+
+    conn.close()
+
+
+initialize_database()
+
+
 @app.route("/")
 def home():
     conn = get_connection()
